@@ -1,0 +1,42 @@
+[project]
+name = "skyterra-crop-classifier-mcp"
+version = "0.1.0"
+description = "MCP server for multi-temporal crop classification using TerraTorch and Prithvi foundation models"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastmcp>=0.2.0",
+    "torch>=2.5.0",
+    "lightning>=2.4.0",
+    "rasterio>=1.3.11",
+    "rioxarray>=0.18.1",
+    "numpy>=1.26.4",
+    "matplotlib>=3.7.0",
+    "einops>=0.7.0",
+    "pyyaml>=6.0",
+    "timm>=0.9.7",
+    "albumentations>=1.4.10",
+    "segmentation-models-pytorch>=0.3.4",
+    "kornia>=0.7.4",
+    "peft>=0.12.0",
+    "transformers>=4.46.2",
+    "huggingface-hub>=0.26.2",
+    "terratorch>=0.99.7",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/skyterra_crop_mcp"]
+
+[project.scripts]
+skyterra-crop-mcp = "skyterra_crop_mcp.server:main"

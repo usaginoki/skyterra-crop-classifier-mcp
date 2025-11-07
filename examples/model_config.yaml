@@ -1,0 +1,49 @@
+# Example model configuration for Skyterra Crop Classifier
+# This file is optional - the system uses sensible defaults if not provided
+
+# Spectral bands used in the model (6 bands)
+bands:
+  - BLUE
+  - GREEN
+  - RED
+  - NIR_NARROW
+  - SWIR_1
+  - SWIR_2
+
+# Number of temporal frames (observations per location)
+num_frames: 3
+
+# Backbone model architecture
+# Options: prithvi_eo_v2_300_tl, prithvi_eo_v2_300, prithvi_eo_v2_600_tl, prithvi_eo_v2_600
+backbone: "prithvi_eo_v2_300_tl"
+
+# Decoder architecture
+# Options: UperNetDecoder, FCNDecoder, etc.
+decoder: "UperNetDecoder"
+
+# Neck indices for feature extraction
+# These depend on the backbone architecture:
+# - prithvi_eo_v2_300: [5, 11, 17, 23]
+# - prithvi_eo_v2_600: [7, 15, 23, 31]
+# - prithvi_vit_100: [2, 5, 8, 11]
+neck_indices: [5, 11, 17, 23]
+
+# Number of output classes
+num_classes: 13
+
+# Class weights for weighted loss (13 values)
+# These handle class imbalance in the training data
+class_weights:
+  - 0.386375  # Natural Vegetation
+  - 0.661126  # Forest
+  - 0.548184  # Corn
+  - 0.640482  # Soybeans
+  - 0.876862  # Wetlands
+  - 0.925186  # Developed/Barren
+  - 3.249462  # Open Water
+  - 1.542289  # Winter Wheat
+  - 2.175141  # Alfalfa
+  - 2.272419  # Fallow/Idle Cropland
+  - 3.062762  # Cotton
+  - 3.626097  # Sorghum
+  - 1.198702  # Other

@@ -1,0 +1,41 @@
+{
+  "mcpServers": {
+    "skyterra-crop-classifier": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/absolute/path/to/skyterra-crop-classifier-mcp",
+        "run",
+        "skyterra-crop-mcp",
+        "--checkpoint",
+        "/absolute/path/to/checkpoint.ckpt",
+        "--config",
+        "/absolute/path/to/config.yaml"
+      ],
+      "env": {},
+      "disabled": false
+    }
+  },
+  "_comments": {
+    "description": "Example MCP configuration for Skyterra Crop Classifier",
+    "usage": "Add this to your Claude Desktop config file",
+    "paths": {
+      "macOS": "~/Library/Application Support/Claude/claude_desktop_config.json",
+      "Windows": "%APPDATA%/Claude/claude_desktop_config.json",
+      "Linux": "~/.config/Claude/claude_desktop_config.json"
+    },
+    "required_args": [
+      "--checkpoint: Path to trained model checkpoint (.ckpt file)"
+    ],
+    "optional_args": [
+      "--config: Path to YAML config file (uses defaults if omitted)"
+    ],
+    "notes": [
+      "Replace /absolute/path/to/... with your actual paths",
+      "The --directory should point to the skyterra-crop-classifier-mcp folder",
+      "The checkpoint file is typically named like: best-checkpoint-epoch=XX-val_loss=0.00.ckpt",
+      "Config file (optional) contains model parameters and band configuration",
+      "Set disabled to true to temporarily disable the server"
+    ]
+  }
+}
